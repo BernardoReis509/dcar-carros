@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dcarcarros</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="cabeçalho">
+        <h4><i class="fas fa-map-marker-alt"></i> Jardim Cuiaba, Cuiabá - MT, 78043-142
+        </h4>
+        <h4><i class="fas fa-clock"></i> Seg - Sex: 08:00 - 18:00 / Sáb: 08:00 - 13:00</h4>
+        <h4><i class="fas fa-phone"></i> (65) 984643076</h4>
+        <h4>
+            <div id="icones-midia">
+                <a class="icones-midia2" href="#"><i class="fab fa-facebook"></i></a>
+                <a class="icones-midia2" href="#"><i class="fab fa-instagram"></i></a>
+                <a class="icones-midia2" href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </h4>
+    </header>
+
+    <nav id="BarraDeNavegacao">
+        <img src="img/Gemini_Generated_Image_50xtog50xtog50xt.png" alt="Logo" id="logo">
+        <ul>
+            <li><a class="titulo-nav" href="#">Início</a></li>
+            <li><a class="titulo-nav" href="#">Sobre</a></li>
+            <li><a class="titulo-nav" href="#">Carros</a></li>
+            <li><a class="titulo-nav" href="#">Contato</a></li>
+        </ul>
+
+        <a href="adm/login.html" class="btn-login-admin">
+            Área Admin
+        </a>
+
+    </nav>
+    <section>
+        <img src="img/imagem teste sitew.PNG" alt="" id="baner">
+    </section>
+
+    <section id="BarraDePesquisa">
+        <h2>Você tem um sonho, e nos estamos aqui para te ajudar a realizalo </h2>
+        <input type="text" id="pesquisa" name="pesquisa"
+            placeholder="Buscar por marca,modelo,tipo ou estilo de veículo">
+    </section>
+
+    <section class="estoque">
+        <div class="container">
+            <p class="subtitulo">NOVOS VEÍCULOS NO ESTOQUE</p>
+
+            <div class="topo">
+                <h2>Novidades na Dcarcarros</h2>
+                <button class="btn-estoque"><a href="estoque.html">VER ESTOQUE COMPLETO</a></button>
+            </div>
+        </div>
+
+        <div class="cards" id="carros-home">
+
+        </div>
+        
+
+    </section>
+<script>
+
+async function carregarCarrosHome() {
+
+    try {
+
+        const resposta = await fetch("http://localhost:3000/carros");
+
+        const carros = await resposta.json();
+
+        const area = document.getElementById("carros-home");
+
+        area.innerHTML = "";
+
+        carros.slice(0, 5).forEach(carro => {
+
+            const fotos = [
+                carro.foto1,
+                carro.foto2,
+                carro.foto3,
+                carro.foto4,
+                carro.foto5,
+                carro.foto6,
+                carro.foto7,
+                carro.foto8,
+                carro.foto9,
+                carro.foto10
+            ].filter(foto => foto);
+
+            area.innerHTML += `
+
+            <div class="card">
+
+                <img
+                    class="principal"
+                    src="${fotos[0]}"
+                    alt="Carro"
+                >
+
+                <div class="miniaturas">
+
+                    ${fotos.map(foto => `
+
+                        <img
+                            src="${foto}"
+                            onclick="trocarFoto(this)"
+                        >
+
+                    `).join('')}
+
+                </div>
+
+                <div class="info">
+
+                    <p class="ano">${carro.ano}</p>
+
+                    <h3>${carro.nome}</h3>
+
+                    <p class="preco">
+                        R$ ${carro.preco}
+                    </p>
+
+                    <p class="km">
+                        ${carro.km} KM
+                    </p>
+
+                </div>
+
+                <div class="detalhes">
+
+                    <span>
+                        ⛽ ${carro.combustivel}
+                    </span>
+
+                    <span>
+                        ⚙ ${carro.cambio}
+                    </span>
+
+                </div>
+
+            </div>
+
+            `;
+
+        });
+
+    } catch (erro) {
+
+        console.log("Erro ao carregar carros", erro);
+
+    }
+
+}
+
+function trocarFoto(imagem){
+
+    const card = imagem.closest(".card");
+
+    const principal = card.querySelector(".principal");
+
+    principal.src = imagem.src;
+
+}
+
+carregarCarrosHome();
+
+</script>
+
+<div id="modal-carro" class="modal">
+
+    <div class="modal-conteudo">
+
+        <span class="fechar" onclick="fecharModal()">
+            &times;
+        </span>
+
+        <img id="imagem-principal-modal">
+
+        <div id="miniaturas-modal"></div>
+
+    </div>
+
+</div>
+
+    <footer class="rodape">
+
+        <div class="footer-conteudo">
+
+            <div class="logo-area">
+                <img src="img/dcarcarros fundo preto.png" alt="Logo">
+            </div>
+
+            <div class="menu-footer">
+                <a href="#">PÁGINA INICIAL</a>
+                <a href="#">QUEM SOMOS</a>
+                <a href="#">CONTATO</a>
+                <a href="#">ESTOQUE</a>
+
+            </div>
+
+            <div class="contato-footer">
+
+                <div class="item-contato">
+                    <span>📍</span>
+                    <p>
+                        Jardim Cuiaba, Cuiabá - MT, 78043-142
+                    </p>
+                </div>
+
+                <div class="item-contato">
+                    <span>🕒</span>
+                    <p>
+                        Seg - Sex: 08:00 - 18:00<br>
+                        Sáb: 08:00 - 13:00
+                    </p>
+                </div>
+
+                <div class="item-contato">
+                    <span>📞</span>
+                    <p>(65) 98464-3076<br>(65) 98464-3076</p>
+                </div>
+
+                <div class="item-contato">
+                    <span>✉</span>
+                    <p>galober13@gmail.com.br</p>
+                </div>
+
+            </div>
+
+            <div class="carro-area">
+
+                <div class="redes">
+                    <div id="icones-midia">
+                        <a class="icones-midia2" href="#"><i class="fab fa-facebook"></i></a>
+                        <a class="icones-midia2" href="#"><i class="fab fa-instagram"></i></a>
+                        <a class="icones-midia2" href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <img src="img/fundo preto.jpg" alt="Carro">
+
+            </div>
+
+        </div>
+
+        <div class="linha"></div>
+
+        <div class="footer-bottom">
+            <p>Copyright © 2026 - BERNARDO ABUD REIS - Todos os direitos reservados</p>
+            <span>GALO</span>
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

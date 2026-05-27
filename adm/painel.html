@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin</title>
+  <link rel="stylesheet" href="../estoque.css">
+</head>
+<body>
+
+  <main class="painel-admin">
+    <div class="topo-admin">
+      <h1>Painel Administrativo</h1>
+
+      <div>
+        <a href="cadastrar-carro.html" class="btn-admin">Cadastrar carro</a>
+        <button onclick="sair()" class="btn-sair">
+    <a href="../Index.html" class="btn-admin">Sair</a>
+</button>
+      </div>
+    </div>
+
+    <section id="lista-carros-admin" class="lista-admin"></section>
+  </main>
+  
+<script>
+
+async function carregarCarros() {
+
+    const resposta = await fetch("http://localhost:3000/carros");
+
+    const carros = await resposta.json();
+
+    const lista = document.getElementById("lista-carros-admin");
+
+    lista.innerHTML = "";
+
+    carros.forEach(carro => {
+
+        lista.innerHTML += `
+
+        <div class="item-admin">
+
+            <img src="${carro.foto1}"  alt="">
+
+            <div>
+
+                <h2>${carro.nome}</h2>
+
+                <p>${carro.ano}</p>
+
+                <p>R$ ${carro.preco}</p>
+
+                <p>${carro.km}</p>
+
+            </div>
+
+            <div class="acoes-admin">
+
+                <button onclick="deletarCarro(${carro.id})">
+                    Excluir
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+async function deletarCarro(id) {
+
+    const confirmar = confirm("Deseja excluir este carro?");
+
+    if (!confirmar) return;
+
+    await fetch(`http://localhost:3000/carros/${id}`, {
+
+        method: "DELETE"
+
+    });
+
+    carregarCarros();
+
+}
+
+carregarCarros();
+
+</script>
+</body>
+</html>

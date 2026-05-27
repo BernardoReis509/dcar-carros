@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar Carro</title>
+  <link rel="stylesheet" href="../estoque.css">
+</head>
+
+<body>
+
+  <main class="cadastro-admin">
+    <form class="form-carro" onsubmit="salvarCarro(event)">
+      <h1 id="titulo-form">Cadastrar Carro</h1>
+
+      <input type="text" id="nome" placeholder="Nome do carro" required>
+      <input type="text" id="ano" placeholder="Ano. Ex: 2024 / 2025" required>
+      <input type="text" id="preco" placeholder="Preço. Ex: 159.900" required>
+      <input type="text" id="km" placeholder="KM. Ex: 32.000 KM" required>
+      <input type="text" id="combustivel" placeholder="Combustível. Ex: Flex" required>
+      <input type="text" id="cambio" placeholder="Câmbio. Ex: Automático" required>
+      
+     <div id="area-fotos"></div>
+
+<button type="button" onclick="adicionarFoto()">
+    Adicionar Foto
+</button>
+
+      <button type="submit" id="botao">Salvar carro</button>
+
+      <a href="painel.html" class="voltar-admin">Voltar para o painel</a>
+    </form>
+  </main>
+
+ <script>
+
+async function salvarCarro(event) {
+
+    event.preventDefault();
+
+    let fotos = [];
+
+    for(let i = 1; i <= totalFotos; i++){
+
+        fotos.push(
+            document.getElementById(`foto${i}`).value
+        );
+
+    }
+
+    const carro = {
+
+        nome: document.getElementById("nome").value,
+        ano: document.getElementById("ano").value,
+        preco: document.getElementById("preco").value,
+        km: document.getElementById("km").value,
+        combustivel: document.getElementById("combustivel").value,
+        cambio: document.getElementById("cambio").value,
+
+        foto1: fotos[0],
+        foto2: fotos[1],
+        foto3: fotos[2],
+        foto4: fotos[3],
+        foto5: fotos[4],
+        foto6: fotos[5],
+        foto7: fotos[6],
+        foto8: fotos[7],
+        foto9: fotos[8],
+        foto10: fotos[9]
+
+    };
+
+    try {
+
+        const resposta = await fetch("http://localhost:3000/carros", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type":"application/json"
+            },
+
+            body: JSON.stringify(carro)
+
+        });
+
+        const resultado = await resposta.text();
+
+        alert(resultado);
+
+        window.location.href = "painel.html";
+
+    } catch (erro) {
+
+        console.log(erro);
+
+        alert("Erro ao cadastrar carro");
+
+    }
+
+}
+
+/* FOTO */
+
+let totalFotos = 0;
+
+function adicionarFoto(){
+
+    if(totalFotos >= 10){
+
+        alert("Máximo de 10 fotos");
+
+        return;
+
+    }
+
+    totalFotos++;
+
+    const area = document.getElementById("area-fotos");
+
+    area.innerHTML += `
+
+    <input
+        type="text"
+        id="foto${totalFotos}"
+        placeholder="Foto ${totalFotos}"
+    >
+
+    `;
+
+}
+
+adicionarFoto();
+
+</script>
+
+</body>
+
+</html>

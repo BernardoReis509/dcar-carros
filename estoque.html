@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estoque de Veículos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estoque.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+
+  
+
+  </style>
+</head>
+<body>
+
+   <header id="cabeçalho">
+        <h4><i class="fas fa-map-marker-alt"></i> Jardim Cuiaba, Cuiabá - MT, 78043-142
+        </h4>
+        <h4><i class="fas fa-clock"></i> Seg - Sex: 08:00 - 18:00 / Sáb: 08:00 - 13:00</h4>
+        <h4><i class="fas fa-phone"></i> (65) 984643076</h4>
+        <h4>
+            <div id="icones-midia">
+                <a class="icones-midia2" href="#"><i class="fab fa-facebook"></i></a>
+                <a class="icones-midia2" href="#"><i class="fab fa-instagram"></i></a>
+                <a class="icones-midia2" href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </h4>
+    </header>
+
+    <nav id="BarraDeNavegacao">
+        <img src="img/Gemini_Generated_Image_50xtog50xtog50xt.png" alt="Logo" id="logo">
+        <ul>
+            <li><a class="titulo-nav" href="Index.html">Início</a></li>
+            <li><a class="titulo-nav" href="#">Sobre</a></li>
+            <li><a class="titulo-nav" href="#">Carros</a></li>
+            <li><a class="titulo-nav" href="#">Contato</a></li>
+        </ul>
+    </nav>
+   
+
+    <section id="BarraDePesquisa">
+        <h2>Você tem um sonho, e nos estamos aqui para te ajudar a realizalo </h2>
+        <input type="text" id="pesquisa" name ="pesquisa" placeholder="Buscar por marca,modelo,tipo ou estilo de veículo">
+    </section>
+  
+
+<section class="cards" id="cards">
+
+    
+
+  </section>
+
+  <script>
+
+
+async function carregarCarros() {
+
+    const resposta = await fetch("http://localhost:3000/carros");
+
+    const carros = await resposta.json();
+
+    const cards = document.getElementById("cards");
+
+    cards.innerHTML = "";
+
+    carros.forEach(carro => {
+
+        cards.innerHTML += `
+
+        <div class="card">
+
+          <img class="principal" src="${carro.foto1}" alt="Carro">
+
+            <div class="conteudo">
+
+                <p class="ano">
+                    ${carro.ano}
+                </p>
+
+                <h3 class="modelo">
+                    ${carro.nome}
+                </h3>
+
+                <div class="preco">
+                    R$ ${carro.preco}
+                </div>
+
+                <p class="km">
+                    ${carro.km}
+                </p>
+
+            </div>
+
+            <div class="infos">
+                <span>⛽ ${carro.combustivel}</span>
+                <span>⚙️ ${carro.cambio}</span>
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+carregarCarros();
+
+</script>
+<div id="modal-carro" class="modal">
+
+    <div class="modal-conteudo">
+
+        <span class="fechar" onclick="fecharModal()">
+            &times;
+        </span>
+
+        <img id="imagem-principal-modal">
+
+        <div id="miniaturas-modal"></div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

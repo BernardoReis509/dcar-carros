@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin</title>
+  <link rel="stylesheet" href="../estoque.css">
+</head>
+<body>
+
+  <main class="login-admin">
+    <form class="caixa-login" onsubmit="fazerLogin(event)">
+      <h1>Login Admin</h1>
+
+      <input type="email" id="email" placeholder="E-mail" required>
+      <input type="password" id="senha" placeholder="Senha" required>
+
+      <button type="submit">Entrar</button>
+
+      <p id="erro-login"></p>
+    </form>
+  </main>
+
+  <script>
+    function fazerLogin(event) {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const senha = document.getElementById("senha").value;
+      const erro = document.getElementById("erro-login");
+
+      if (email === "admin@gmail.com" && senha === "123456") {
+        localStorage.setItem("adminLogado", "sim");
+        window.location.href = "painel.html";
+      } else {
+        erro.textContent = "E-mail ou senha incorretos!";
+      }
+    }
+  </script>
+
+</body>
+</html>

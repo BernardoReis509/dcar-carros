@@ -1,0 +1,347 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background: #f3f3f3;
+}
+
+/* TOPO */
+
+#cabeçalho{
+    background: black;
+    color: white;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    padding: 10px 5%;
+    font-size: 13px;
+}
+
+#icones-midia{
+    display: flex;
+    gap: 15px;
+}
+
+.icones-midia2{
+    color: white;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.icones-midia2:hover{
+    color: #c51d1d;
+}
+
+/* NAVBAR */
+
+#BarraDeNavegacao{
+    background: white;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 8%;
+}
+
+#logo{
+    width: 140px;
+}
+
+#BarraDeNavegacao ul{
+    display: flex;
+    gap: 40px;
+
+    list-style: none;
+}
+
+.titulo-nav{
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.titulo-nav:hover{
+    color: #c51d1d;
+}
+
+/* BARRA PESQUISA */
+
+#BarraDePesquisa{
+    background: #c51d1d;
+
+    padding: 60px 5%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#BarraDePesquisa h2{
+    color: white;
+    margin-bottom: 25px;
+    font-size: 38px;
+    text-align: center;
+}
+
+#pesquisa{
+    width: 100%;
+    max-width: 900px;
+
+    padding: 18px 25px;
+
+    border: none;
+    border-radius: 40px;
+
+    outline: none;
+
+    font-size: 16px;
+}
+
+/* CARDS */
+
+.cards{
+    width: 90%;
+
+    margin: 60px auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+
+    gap: 25px;
+}
+
+.card{
+    background: white;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+
+    transition: .3s;
+}
+
+.card:hover{
+    transform: translateY(-8px);
+}
+
+.card img{
+    width: 100%;
+    height: 220px;
+
+    object-fit: cover;
+}
+
+/* CONTEUDO */
+
+.conteudo{
+    padding: 20px;
+}
+
+.ano{
+    color: gray;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.modelo{
+    font-size: 24px;
+    font-weight: 600;
+
+    margin-bottom: 20px;
+
+    color: #111;
+}
+
+.preco{
+    font-size: 32px;
+    font-weight: 700;
+
+    margin-bottom: 10px;
+}
+
+.km{
+    color: gray;
+}
+
+/* RODAPÉ CARD */
+
+.infos{
+    background: black;
+
+    color: white;
+
+    display: flex;
+    justify-content: space-between;
+
+    padding: 12px 20px;
+
+    font-size: 14px;
+}
+
+
+
+/* tester adm */
+
+.login-admin,
+.painel-admin,
+.cadastro-admin {
+    min-height: 100vh;
+    padding: 40px;
+    background: #f3f3f3;
+}
+
+.caixa-login,
+.form-carro {
+    max-width: 450px;
+    margin: 80px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.caixa-login h1,
+.form-carro h1 {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.caixa-login input,
+.form-carro input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.caixa-login button,
+.form-carro button,
+.btn-admin,
+.btn-sair {
+    padding: 12px 20px;
+    border: none;
+    background: #c51d1d;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+#erro-login {
+    color: red;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.topo-admin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.lista-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.item-admin {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.item-admin img {
+    width: 180px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.acoes-admin {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+}
+
+.acoes-admin button {
+    padding: 10px 15px;
+    border: none;
+    background: black;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.voltar-admin {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #c51d1d;
+    text-decoration: none;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+}
+
+.modal-conteudo{
+    width:80%;
+    margin:auto;
+    margin-top:40px;
+    text-align:center;
+}
+
+#imagem-principal-modal{
+    width:80%;
+    max-height:500px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+#miniaturas-modal{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+#miniaturas-modal img{
+    width:100px;
+    height:70px;
+    object-fit:cover;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.fechar{
+    color:white;
+    font-size:40px;
+    cursor:pointer;
+}
